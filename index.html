@@ -72,8 +72,8 @@
   </div>
   <div id="btns">
     <div class="btn" id="btnQuality">画质：高清</div>
-    <div class="btn" id="btnTop">俯视</div>
-    <div class="btn" id="btnFront">正视</div>
+    <div class="btn" id="btnTop">顶视</div>
+    <div class="btn" id="btnFront">平视</div>
     <div class="btn" id="btnReset">复位</div>
     <div class="btn" id="btnAuto">自动旋转</div>
     <div class="btn" id="btnFull">全屏</div>
@@ -206,6 +206,11 @@ function loadModel(quality) {
           });
         }
       });
+
+      // 原始 OBJ/倾斜摄影数据是 Z 轴朝上，而 glTF 约定 Y 轴朝上；
+      // 不转正会导致模型侧躺、俯视看到的是侧面。绕 X 轴转 -90°，使 +Z -> +Y。
+      model.rotation.x = -Math.PI / 2;
+      model.updateMatrixWorld(true);
 
       scene.add(model);
       frameModel(model);

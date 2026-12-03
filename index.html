@@ -93,8 +93,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    "three": "./lib/three.module.js",
+    "three/addons/": "./lib/addons/"
   }
 }
 </script>
@@ -156,7 +156,7 @@ controls.autoRotateSpeed = 0.55;
 
 // ---------- 加载模型 ----------
 const draco = new DRACOLoader();
-draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+draco.setDecoderPath('./lib/draco/');
 const loader = new GLTFLoader().setDRACOLoader(draco);
 
 let model = null, sphere = null;
